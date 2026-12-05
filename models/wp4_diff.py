@@ -37,8 +37,8 @@ import random
 import struct
 import time
 
-from sha256 import IV, compress
-from sha256_cnf import BITS, Circuit, round_loop
+from models.sha256 import IV, compress
+from models.sha256_cnf import BITS, Circuit, round_loop
 
 STATE_WORDS = 8
 MESSAGE_WORDS = 16

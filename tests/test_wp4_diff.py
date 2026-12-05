@@ -35,9 +35,9 @@ import random
 import struct
 import unittest
 
-from sha256 import IV, compress
-from sat import Solver
-import wp4_diff as wp4
+from models.sha256 import IV, compress
+from models.sat import Solver
+from models import wp4_diff as wp4
 
 MASK32 = 0xFFFFFFFF
 MESSAGE_WORDS = 16

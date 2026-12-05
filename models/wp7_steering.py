@@ -37,7 +37,7 @@ import math
 import struct
 import sys
 
-from pow_harness import GENESIS_BITS, NONCE_OFFSET, BlockHeader
+from models.pow_harness import GENESIS_BITS, NONCE_OFFSET, BlockHeader
 
 CHI2_DF11_95PCT = 19.68  # critical value, 11 degrees of freedom, 5% tail
 

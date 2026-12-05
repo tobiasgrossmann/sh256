@@ -27,7 +27,7 @@ from __future__ import annotations
 import random
 import struct
 
-from sha256 import BLOCK_BYTES, IV, compress
+from models.sha256 import BLOCK_BYTES, IV, compress
 
 STATE_BITS = 256
 UNBIASED_DIFF_BITS = 128  # half the state: what a fully diffused XOR difference looks like

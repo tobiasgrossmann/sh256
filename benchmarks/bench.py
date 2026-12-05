@@ -12,7 +12,7 @@ import hashlib
 import statistics
 import time
 
-import sha256 as mine
+from models import sha256 as mine
 
 SIZES = [80, 1_024, 65_536, 1_048_576]
 REPEATS = 5

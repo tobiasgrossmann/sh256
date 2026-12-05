@@ -14,9 +14,9 @@ import random
 import struct
 import unittest
 
-from sha256 import IV, _pad, compress, sha256, state_to_bytes
-from pow_harness import NONCE_OFFSET
-import wp11_prune as w
+from models.sha256 import IV, _pad, compress, sha256, state_to_bytes
+from models.pow_harness import NONCE_OFFSET
+from models import wp11_prune as w
 
 SEED = w.SEED
 

@@ -11,12 +11,13 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import struct
 import sys
 import time
 import urllib.request
 
-import pow_harness as pow_h
+from models import pow_harness as pow_h
 
 BASE = "https://mempool.space/api"
 SECONDS_PER_YEAR = 365.2425 * 86400
@@ -29,7 +30,9 @@ def fetch_live() -> tuple[float, float]:
 
 
 def newest_fixture() -> pow_h.BlockHeader:
-    with open("tests/fixtures/blocks.jsonl", encoding="utf-8") as fh:
+    fixture = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          "tests", "fixtures", "blocks.jsonl")
+    with open(fixture, encoding="utf-8") as fh:
         rows = [json.loads(line) for line in fh if line.strip()]
     newest = max(rows, key=lambda r: r["height"])
     print(f"(offline: using fixture block {newest['height']})")

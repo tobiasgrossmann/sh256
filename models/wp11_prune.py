@@ -37,10 +37,10 @@ import struct
 from dataclasses import dataclass
 from typing import Callable, Iterable, Sequence
 
-from sha256 import IV, compress, sha256
-from pow_harness import BlockHeader, parse_header
+from models.sha256 import IV, compress, sha256
+from models.pow_harness import BlockHeader, parse_header
 
-FIXTURES = os.path.join(os.path.dirname(__file__), "tests", "fixtures", "blocks.jsonl")
+FIXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests", "fixtures", "blocks.jsonl")
 
 # A candidate is one 80-byte header. Cost is counted in compression-function
 # evaluations, the only currency the network spends.
@@ -61,7 +61,7 @@ def units_per_candidate() -> dict:
     The ceiling on any filter is a statement about units, so the unit count has to
     come out of the padding arithmetic.
     """
-    from sha256 import BLOCK_BYTES, _pad
+    from models.sha256 import BLOCK_BYTES, _pad
 
     def blocks(n: int) -> int:
         return len(_pad(b"\x00" * n)) // BLOCK_BYTES

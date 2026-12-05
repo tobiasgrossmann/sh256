@@ -14,7 +14,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pow_harness as pow_h
+from models import pow_harness as pow_h
 
 BASE = os.environ.get("SEC_ESPLORA_URL", "https://mempool.space/api")
 LIVE = os.environ.get("SEC_LIVE_TESTS") == "1"

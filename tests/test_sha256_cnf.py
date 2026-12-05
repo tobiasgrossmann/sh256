@@ -18,10 +18,10 @@ import random
 import struct
 import unittest
 
-from sat import UNASSIGNED, Solver
-from sha256 import IV, compress, state_to_bytes
-from sha256_cnf import BITS, Circuit, add_words, build_sha256, word_add
-from wp7_steering import leading_zeros, pow_value
+from models.sat import UNASSIGNED, Solver
+from models.sha256 import IV, compress, state_to_bytes
+from models.sha256_cnf import BITS, Circuit, add_words, build_sha256, word_add
+from models.wp7_steering import leading_zeros, pow_value
 
 MASK = (1 << BITS) - 1
 

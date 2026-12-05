@@ -34,8 +34,8 @@ import random
 import struct
 import sys
 
-from pow_harness import NONCE_OFFSET
-from wp7_steering import (
+from models.pow_harness import NONCE_OFFSET
+from models.wp7_steering import (
     expected_max_abs_z,
     leading_zeros,
     pow_value,

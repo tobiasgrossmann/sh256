@@ -23,8 +23,8 @@ import statistics
 import struct
 import unittest
 
-from sha256 import compress, state_to_bytes
-from wp3_solver import (
+from models.sha256 import compress, state_to_bytes
+from models.wp3_solver import (
     FIRST_NONCE_ROUNDS,
     NONCE_WORD,
     SEED,
@@ -37,7 +37,7 @@ from wp3_solver import (
     search_zeros,
     verify_encoder,
 )
-from wp7_steering import leading_zeros
+from models.wp7_steering import leading_zeros
 
 
 class TestWordDependency(unittest.TestCase):

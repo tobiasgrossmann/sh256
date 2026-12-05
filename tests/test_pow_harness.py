@@ -4,8 +4,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pow_harness as pow_h
-from pow_harness import (
+from models import pow_harness as pow_h
+from models.pow_harness import (
     BlockHeader,
     difficulty,
     find_nonce,
@@ -177,7 +177,7 @@ class TestMidstatePath(unittest.TestCase):
     def test_midstate_path_matches_full_hash(self):
         import hashlib
 
-        from sha256 import midstate
+        from models.sha256 import midstate
 
         wire = easy_header().serialize()
         via_midstate = pow_h.sha256d_from_midstate(

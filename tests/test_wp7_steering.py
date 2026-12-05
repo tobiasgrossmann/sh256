@@ -10,8 +10,8 @@ from __future__ import annotations
 import struct
 import unittest
 
-from pow_harness import NONCE_OFFSET
-from wp7_steering import (
+from models.pow_harness import NONCE_OFFSET
+from models.wp7_steering import (
     bit_conditional_scan,
     leading_zero_histogram,
     leading_zeros,
@@ -53,7 +53,7 @@ class TestPoWValueConvention(unittest.TestCase):
 
     def test_matches_the_harness_predicate(self) -> None:
         """`meets_target` compares the same integer this module counts zeros of."""
-        from pow_harness import GENESIS_BITS, BlockHeader
+        from models.pow_harness import GENESIS_BITS, BlockHeader
 
         h = BlockHeader(1, "00" * 32, "11" * 32, 0, GENESIS_BITS, 0)
         v = pow_value(sha256d(h.serialize()))

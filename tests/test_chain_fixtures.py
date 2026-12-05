@@ -12,7 +12,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pow_harness as pow_h
+from models import pow_harness as pow_h
 
 FIXTURES = os.path.join(os.path.dirname(__file__), "fixtures", "blocks.jsonl")
 

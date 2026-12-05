@@ -13,8 +13,8 @@ import math
 import random
 import unittest
 
-from wp7_steering import pow_value
-from wp8_joint import (
+from models.wp7_steering import pow_value
+from models.wp8_joint import (
     STATE_BITS,
     additive_screen,
     mask_lanes,

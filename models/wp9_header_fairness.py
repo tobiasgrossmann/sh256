@@ -60,11 +60,11 @@ import struct
 import time
 from dataclasses import replace
 
-from pow_harness import header_tail_block, parse_header, sha256d_from_midstate
-from sha256 import IV, compress, state_to_bytes
-from wp7_steering import leading_zeros
+from models.pow_harness import header_tail_block, parse_header, sha256d_from_midstate
+from models.sha256 import IV, compress, state_to_bytes
+from models.wp7_steering import leading_zeros
 
-FIXTURES = os.path.join(os.path.dirname(__file__), "tests", "fixtures", "blocks.jsonl")
+FIXTURES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests", "fixtures", "blocks.jsonl")
 
 SEED = 20261204
 TEMPLATES = 24

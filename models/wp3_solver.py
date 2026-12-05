@@ -36,9 +36,9 @@ import struct
 import sys
 import time
 
-from sha256 import IV, compress, state_to_bytes
-from sha256_cnf import build_sha256
-from wp7_steering import leading_zeros
+from models.sha256 import IV, compress, state_to_bytes
+from models.sha256_cnf import build_sha256
+from models.wp7_steering import leading_zeros
 
 SEED = 20261203
 UNASSIGNED = 0

@@ -36,8 +36,8 @@ from __future__ import annotations
 
 import struct
 
-from sat import Solver
-from sha256 import IV, K
+from models.sat import Solver
+from models.sha256 import IV, K
 
 WORDS = 8
 BITS = 32

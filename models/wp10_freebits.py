@@ -24,9 +24,9 @@ import math
 from dataclasses import dataclass, replace
 from typing import Callable
 
-import pow_harness as pow_h
-from pow_harness import BlockHeader, parse_header
-from sha256 import sha256
+from models import pow_harness as pow_h
+from models.pow_harness import BlockHeader, parse_header
+from models.sha256 import sha256
 
 LN2 = math.log(2.0)
 HASH_WIDTH = 256
@@ -178,7 +178,7 @@ def reduced_round_hash(rounds: int) -> HashFn:
     reduced-round SHA-256 — it is a deliberately weak oracle, used to show a scan built on
     this statistic can see a header whose rounds have not finished mixing.
     """
-    from sha256 import bytes_to_state, compress, midstate, state_to_bytes
+    from models.sha256 import bytes_to_state, compress, midstate, state_to_bytes
 
     def hash_of(header: BlockHeader) -> int:
         wire = header.serialize()
@@ -406,9 +406,9 @@ def load_fixtures(path: str) -> list[tuple[int, BlockHeader]]:
 def main(*, batches: int = 256, batch_size: int = 256) -> None:
     import os
 
-    import pow_harness as _ph
+    from models import pow_harness as _ph
 
-    fixtures = load_fixtures(os.path.join(os.path.dirname(__file__), "tests", "fixtures", "blocks.jsonl"))
+    fixtures = load_fixtures(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tests", "fixtures", "blocks.jsonl"))
     rate = _ph.measure_pow_rate(budget_s=1.0)
     print(f"measured rate here: naive {rate['naive_hps']:.3e} SHA-256d/s, "
           f"midstate {rate['midstate_hps']:.3e} ({rate['midstate_speedup']:.2f}x)")

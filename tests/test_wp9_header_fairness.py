@@ -28,9 +28,9 @@ import random
 import unittest
 from dataclasses import replace
 
-from pow_harness import parse_header, sha256d_from_midstate
-from sha256 import sha256d
-from wp9_header_fairness import (
+from models.pow_harness import parse_header, sha256d_from_midstate
+from models.sha256 import sha256d
+from models.wp9_header_fairness import (
     FIXTURES,
     NONCE_WORD,
     SEED,
@@ -46,7 +46,7 @@ from wp9_header_fairness import (
     plant_synthetic,
     retest,
 )
-from wp7_steering import leading_zeros
+from models.wp7_steering import leading_zeros
 
 SLOW = os.environ.get("SEC_SLOW") == "1"
 

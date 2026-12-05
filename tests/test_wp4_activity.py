@@ -10,8 +10,8 @@ from __future__ import annotations
 import random
 import unittest
 
-from sha256 import BLOCK_BYTES, IV, MASK32, compress
-from wp4_activity import (
+from models.sha256 import BLOCK_BYTES, IV, MASK32, compress
+from models.wp4_activity import (
     avalanche_profile,
     activity_profile,
     extinction_round,

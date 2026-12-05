@@ -33,9 +33,9 @@ from dataclasses import replace
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import pow_harness as pow_h
-from pow_harness import BlockHeader, parse_header
-from wp10_freebits import (
+from models import pow_harness as pow_h
+from models.pow_harness import BlockHeader, parse_header
+from models.wp10_freebits import (
     EXTRANONCE_CONVENTION_BYTES,
     FAMILIES,
     LN2,

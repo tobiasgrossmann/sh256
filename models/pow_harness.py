@@ -18,7 +18,7 @@ HASH_BYTES = 32
 NONCE_OFFSET = HEADER_BYTES - 4
 GENESIS_BITS = 0x1D00FFFF
 
-from sha256 import sha256d  # noqa: E402
+from models.sha256 import sha256d  # noqa: E402
 
 
 def nbits_to_target(bits: int) -> int:
@@ -136,7 +136,7 @@ def sha256d_from_midstate(mid: bytes, tail_block: bytes) -> bytes:
     Must agree with sha256d() on the whole header; that equality is what makes any
     throughput number measured through this path trustworthy.
     """
-    from sha256 import IV, bytes_to_state, compress, state_to_bytes
+    from models.sha256 import IV, bytes_to_state, compress, state_to_bytes
 
     digest = state_to_bytes(compress(bytes_to_state(mid), tail_block))
     return state_to_bytes(
@@ -152,7 +152,7 @@ def measure_pow_rate(budget_s: float = 1.0) -> dict:
     """
     import time
 
-    from sha256 import midstate
+    from models.sha256 import midstate
 
     template = BlockHeader(1, "00" * 32, "11" * 32, 0, GENESIS_BITS, 0)
     wire = bytearray(template.serialize())

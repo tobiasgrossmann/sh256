@@ -11,7 +11,7 @@ from __future__ import annotations
 import random
 import unittest
 
-from sat import (
+from models.sat import (
     FALSE,
     TRUE,
     Solver,
